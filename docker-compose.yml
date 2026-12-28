@@ -1,0 +1,58 @@
+
+services:
+
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: php-mysql-app:compose-v1
+
+    ports:
+      - "8082:80"
+
+    environment:
+      DB_HOST: db
+      DB_NAME: php_mysql_docker_db
+      DB_USER: php_app_user
+      DB_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - ./src:/var/www/html
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    networks:
+      - php-mysql-network
+
+  db:
+    image: mysql:8.0
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: php_mysql_docker_db
+      MYSQL_USER: php_app_user
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - php-mysql-db-data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+    networks:
+      - php-mysql-network
+
+volumes:
+  php-mysql-db-data:
+    external: true
+
+networks:
+  php-mysql-network:
+    external: true
