@@ -1,3 +1,4 @@
 .env
 php_mysql_backup.sql
 src/php-info.php
+/vendor/
