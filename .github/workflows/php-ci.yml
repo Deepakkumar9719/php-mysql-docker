@@ -1,4 +1,41 @@
 
+# name: PHP Backend CI
+
+# on:
+#   push:
+#     branches:
+#       - main
+
+#   pull_request:
+#     branches:
+#       - main
+
+# jobs:
+#   php-syntax-check:
+#     name: PHP Syntax Check
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Checkout repository
+#         uses: actions/checkout@v4
+
+#       - name: Setup PHP
+#         uses: shivammathur/setup-php@v2
+#         with:
+#           php-version: '8.2'
+
+#       - name: Check PHP version
+#         run: php -v
+
+#       - name: Check PHP syntax
+#         run: |
+#           find src -name "*.php" -print0 | xargs -0 -n1 php -l
+
+# ----------------------------------------------------------------------------------
+
+
+
+
 name: PHP Backend CI
 
 on:
@@ -30,3 +67,9 @@ jobs:
       - name: Check PHP syntax
         run: |
           find src -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Run PHPUnit tests
+        run: vendor/bin/phpunit tests
