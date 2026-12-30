@@ -52,4 +52,3 @@ function getConnection(): PDO
         die("Database connection failed.");
     }
 }
-
