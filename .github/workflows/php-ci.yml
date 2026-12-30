@@ -108,6 +108,9 @@ jobs:
       - name: Run PHP Static Analysis
         run: composer analyse
 
+      - name: Run Composer Security Audit
+        run: composer security:audit
+
       - name: Run PHPUnit tests
         run: vendor/bin/phpunit tests
 

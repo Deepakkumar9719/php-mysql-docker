@@ -1,7 +1,8 @@
 {
     "scripts": {
         "check:style": "phpcs --standard=PSR12 src",
-        "analyse": "phpstan analyse"
+        "analyse": "phpstan analyse",
+        "security:audit": "composer audit"
         
     },
     "require-dev": {
