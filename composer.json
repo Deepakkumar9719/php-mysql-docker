@@ -1,9 +1,12 @@
 {
     "scripts": {
-        "check:style": "phpcs --standard=PSR12 src"
+        "check:style": "phpcs --standard=PSR12 src",
+        "analyse": "phpstan analyse"
+        
     },
     "require-dev": {
         "phpunit/phpunit": "^11.5",
-        "squizlabs/php_codesniffer": "^4.0"
+        "squizlabs/php_codesniffer": "^4.0",
+        "phpstan/phpstan": "^2.4"
     }
 }

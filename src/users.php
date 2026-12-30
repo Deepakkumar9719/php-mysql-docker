@@ -1,6 +1,9 @@
 <?php
 
-require_once "db.php";
+require_once __DIR__ . "/db.php";
+
+$conn = getConnection();
+
 
 // Fetch all users
 $sql = "SELECT id, name, email, created_at FROM users ORDER BY id DESC";

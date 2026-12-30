@@ -105,6 +105,9 @@ jobs:
       - name: Run PHP Code Quality Check
         run: composer check:style
 
+      - name: Run PHP Static Analysis
+        run: composer analyse
+
       - name: Run PHPUnit tests
         run: vendor/bin/phpunit tests
 
