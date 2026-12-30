@@ -52,6 +52,28 @@ jobs:
     name: PHP Syntax Check
     runs-on: ubuntu-latest
 
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root123
+          MYSQL_DATABASE: php_mysql_test_db
+          MYSQL_USER: php_app_user
+          MYSQL_PASSWORD: test123
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot123"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_NAME: php_mysql_test_db
+      DB_USER: php_app_user
+      DB_PASSWORD: test123
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -60,6 +82,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
+          extensions: pdo_mysql
 
       - name: Check PHP version
         run: php -v
