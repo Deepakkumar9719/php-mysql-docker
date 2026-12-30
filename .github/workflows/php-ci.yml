@@ -102,5 +102,12 @@ jobs:
           mkdir -p build
           zip -r build/php-app.zip src composer.json composer.lock
 
+      - name: Upload PHP Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: php-app-build
+          path: build/php-app.zip
+          retention-days: 7
+
       - name: Run PHPUnit tests
         run: vendor/bin/phpunit tests
