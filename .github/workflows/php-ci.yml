@@ -96,6 +96,11 @@ jobs:
 
       - name: Verify Composer Autoload
         run: composer dump-autoload --optimize
+        
+      - name: Create PHP Build Package
+        run: |
+          mkdir -p build
+          zip -r build/php-app.zip src composer.json composer.lock
 
       - name: Run PHPUnit tests
         run: vendor/bin/phpunit tests
