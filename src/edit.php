@@ -23,22 +23,15 @@ if (!$user) {
 
 // Update user
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
     $name = trim($_POST["name"] ?? "");
     $email = trim($_POST["email"] ?? "");
 
     if ($name === "" || $email === "") {
-
         $message = "All fields are required.";
-
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-
         $message = "Please enter a valid email address.";
-
     } else {
-
         try {
-
             $sql = "UPDATE users
                     SET name = :name, email = :email
                     WHERE id = :id";
@@ -53,15 +46,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             header("Location: users.php");
             exit;
-
         } catch (PDOException $e) {
-
             if ($e->getCode() === "23000") {
                 $message = "This email address already exists.";
             } else {
                 $message = "Unable to update user.";
             }
-
         }
     }
 }
@@ -78,7 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <h1>Edit User</h1>
 
-    <?php if ($message !== ""): ?>
+    <?php if ($message !== "") : ?>
         <p><?php echo htmlspecialchars($message); ?></p>
     <?php endif; ?>
 

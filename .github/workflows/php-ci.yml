@@ -102,6 +102,9 @@ jobs:
       - name: Verify Composer Autoload
         run: composer dump-autoload --optimize
 
+      - name: Run PHP Code Quality Check
+        run: composer check:style
+
       - name: Run PHPUnit tests
         run: vendor/bin/phpunit tests
 

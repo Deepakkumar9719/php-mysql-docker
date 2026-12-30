@@ -28,8 +28,7 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <a href="register.php">Register New User</a>
     </p>
 
-    <?php if (count($users) > 0): ?>
-
+    <?php if (count($users) > 0) : ?>
         <table border="1" cellpadding="10" cellspacing="0">
 
             <thead>
@@ -44,8 +43,7 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             <tbody>
 
-                <?php foreach ($users as $user): ?>
-
+                <?php foreach ($users as $user) : ?>
                     <tr>
 
                         <td>
@@ -87,8 +85,7 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         </table>
 
-    <?php else: ?>
-
+    <?php else : ?>
         <p>No users found.</p>
 
     <?php endif; ?>

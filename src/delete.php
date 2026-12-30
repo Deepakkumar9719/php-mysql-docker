@@ -9,7 +9,6 @@ if (!$id || $id <= 0) {
 }
 
 try {
-
     $stmt = $conn->prepare("DELETE FROM users WHERE id = :id");
 
     $stmt->execute([
@@ -22,11 +21,8 @@ try {
     }
 
     die("User not found.");
-
 } catch (PDOException $e) {
-
     error_log($e->getMessage());
 
     die("Unable to delete user.");
-
 }

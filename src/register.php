@@ -5,22 +5,15 @@ require_once "db.php";
 $message = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
     $name = trim($_POST["name"] ?? "");
     $email = trim($_POST["email"] ?? "");
 
     if ($name === "" || $email === "") {
-
         $message = "All fields are required.";
-
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-
         $message = "Please enter a valid email address.";
-
     } else {
-
         try {
-
             $sql = "INSERT INTO users (name, email) VALUES (:name, :email)";
 
             $stmt = $conn->prepare($sql);
@@ -33,16 +26,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             // Redirect to users listing after successful registration
             header("Location: users.php");
             exit;
-
         } catch (PDOException $e) {
-
             if ($e->getCode() === "23000") {
                 $message = "This email address already exists.";
             } else {
                 error_log($e->getMessage());
                 $message = "Something went wrong while registering the user.";
             }
-
         }
     }
 }
@@ -62,7 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <h1>User Registration</h1>
 
-    <?php if ($message !== ""): ?>
+    <?php if ($message !== "") : ?>
         <p><?php echo htmlspecialchars($message); ?></p>
     <?php endif; ?>
 

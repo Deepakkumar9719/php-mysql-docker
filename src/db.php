@@ -1,6 +1,6 @@
 <?php
 
-// $host = getenv("DB_HOST") ?: "localhost";   
+// $host = getenv("DB_HOST") ?: "localhost";
 // $dbname = "php_mysql_docker_db";
 // $username = "root";
 // $password = "";
@@ -10,7 +10,6 @@ $username = getenv("DB_USER") ?: "root";
 $password = getenv("DB_PASSWORD") ?: "";
 
 try {
-
     $conn = new PDO(
         "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
         $username,
@@ -18,11 +17,8 @@ try {
     );
 
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
 } catch (PDOException $e) {
-
     error_log($e->getMessage());
 
     die("Database connection failed.");
-
 }
