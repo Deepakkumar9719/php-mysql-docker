@@ -126,7 +126,7 @@ jobs:
       - name: Create PHP Build Package
         run: |
           mkdir -p build
-          zip -r build/php-app.zip src composer.json composer.lock
+          zip -r build/php-app.zip src composer.json composer.lock Dockerfile docker-compose.yml
 
       - name: Upload PHP Build Artifact
         uses: actions/upload-artifact@v4
